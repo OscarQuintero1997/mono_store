@@ -28,6 +28,23 @@
   /* Pulso suave del botón flotante de WhatsApp (`animate-wa-pulse`). */
   --animate-wa-pulse: wa-pulse 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
 
+  /* Destello continuo del botón "Hablar por WhatsApp" del inicio (`animate-wa-glow`). */
+  --animate-wa-glow: wa-glow 2s ease-out infinite;
+
+  @keyframes wa-glow {
+    0% {
+      border-color: var(--color-line-strong);
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-whatsapp) 55%, transparent);
+    }
+    50% {
+      border-color: var(--color-whatsapp);
+    }
+    100% {
+      border-color: var(--color-line-strong);
+      box-shadow: 0 0 0 12px color-mix(in srgb, var(--color-whatsapp) 0%, transparent);
+    }
+  }
+
   @keyframes wa-pulse {
     0% {
       transform: scale(1);
