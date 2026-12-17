@@ -61,4 +61,21 @@ describe('ProductService', () => {
     expect(discountPercent(220000)).toBe(0);
     expect(discountPercent(220000, 200000)).toBe(0);
   });
+
+  it('expone la guía de tallas de hombre y mujer con filas CO, EURO, USA y CM alineadas', () => {
+    const [men, women] = createService().sizeGuide();
+    expect(men.label).toBe('Hombre');
+    expect(women.label).toBe('Mujer');
+    for (const table of [men, women]) {
+      expect(table.rows.map((row) => row.label)).toEqual(['CO', 'EURO', 'USA', 'CM']);
+      const lengths = new Set(table.rows.map((row) => row.values.length));
+      expect(lengths.size).toBe(1);
+    }
+    expect(men.rows[0].values).toHaveLength(17);
+    expect(men.rows[1].values.at(-1)).toBe(48.5);
+    expect(women.rows[0].values).toHaveLength(13);
+    expect(women.rows[3].values).toEqual([
+      22, 22.5, 23, 23.5, 24, 24.5, 25, 25.5, 26, 26.5, 27, 27.5, 28,
+    ]);
+  });
 });

@@ -18,19 +18,12 @@
               (click)="toggle(item.id)"
             >
               {{ item.question }}
-              <svg
-                aria-hidden="true"
-                class="size-5 shrink-0 transition-transform"
+              <span
+                class="flex shrink-0 text-accent transition-transform motion-reduce:transition-none"
                 [class.rotate-180]="isOpen(item.id)"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
               >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
+                <lucide-icon class="size-5" [img]="icons.ChevronDown" />
+              </span>
             </button>
           </h3>
           <div

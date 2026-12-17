@@ -15,14 +15,20 @@
   >
     <div class="sm:col-span-2 lg:col-span-1">
       <label for="catalog-search" class="mb-1 block text-sm font-semibold">Buscar</label>
-      <input
-        id="catalog-search"
-        type="search"
-        autocomplete="off"
-        placeholder="Nombre o marca"
-        class="field"
-        formControlName="search"
-      />
+      <div class="relative">
+        <lucide-icon
+          class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted"
+          [img]="icons.Search"
+        />
+        <input
+          id="catalog-search"
+          type="search"
+          autocomplete="off"
+          placeholder="Nombre o marca"
+          class="field pl-9"
+          formControlName="search"
+        />
+      </div>
     </div>
     <div>
       <label for="catalog-category" class="mb-1 block text-sm font-semibold">Categoría</label>
@@ -53,29 +59,38 @@
     </div>
     <button
       type="button"
-      class="rounded-xl border border-line-strong px-4 py-2.5 font-semibold transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-line-strong disabled:hover:text-ink"
+      class="inline-flex items-center justify-center gap-2 rounded-xl border border-line-strong px-4 py-2.5 font-semibold transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-line-strong disabled:hover:text-ink"
       [disabled]="!hasFilters()"
       (click)="clearFilters()"
     >
+      <lucide-icon class="size-4" [img]="icons.RotateCcw" />
       Limpiar filtros
     </button>
   </form>
 
   <h2 class="sr-only">Resultados</h2>
-  <p class="mt-6 text-sm text-muted" role="status" data-testid="result-count">
+  <p
+    class="mt-6 flex items-center gap-2 text-sm text-muted"
+    role="status"
+    data-testid="result-count"
+  >
+    <lucide-icon class="size-4" [img]="icons.SlidersHorizontal" />
     {{ resultLabel() }}
   </p>
 
   @if (results().length) {
     <ul class="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       @for (product of results(); track product.id) {
-        <li>
+        <li class="grid">
           <app-product-card [product]="product" [priority]="priorityIds.has(product.id)" />
         </li>
       }
     </ul>
   } @else {
     <div class="mt-4 rounded-2xl border border-dashed border-line-strong p-10 text-center">
+      <div class="mb-3 flex justify-center text-muted">
+        <lucide-icon class="size-8" [img]="icons.SearchX" />
+      </div>
       <p class="font-semibold">No encontramos tenis con esos filtros.</p>
       <button
         type="button"

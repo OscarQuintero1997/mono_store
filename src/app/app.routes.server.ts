@@ -6,6 +6,7 @@ export const serverRoutes: ServerRoute[] = [
   // Páginas estáticas: se generan en build.
   { path: '', renderMode: RenderMode.Prerender },
   { path: 'catalog', renderMode: RenderMode.Prerender },
+  { path: 'size-guide', renderMode: RenderMode.Prerender },
   // Un HTML por producto del catálogo; slugs desconocidos caen a SSR por petición.
   {
     path: 'product/:slug',

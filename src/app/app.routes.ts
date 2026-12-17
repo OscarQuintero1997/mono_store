@@ -28,6 +28,15 @@ export const routes: Routes = [
     loadComponent: () => import('./features/product/product-detail').then((m) => m.ProductDetail),
   },
   {
+    path: ROUTE_PATHS.sizeGuide,
+    title: 'Guía de tallas | mono_store',
+    data: {
+      description:
+        'Tabla de tallas de tenis para hombre y mujer: equivalencias Colombia (CO), Europa, Estados Unidos y centímetros.',
+    } satisfies RouteSeoData,
+    loadComponent: () => import('./features/size-guide/size-guide').then((m) => m.SizeGuide),
+  },
+  {
     path: ROUTE_PATHS.cart,
     title: 'Carrito | mono_store',
     data: {

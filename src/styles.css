@@ -23,6 +23,22 @@
   --color-on-accent: #09090b; /* texto sobre el acento (contraste 6.8:1) */
   --color-success: #84cc16; /* disponibilidad / confirmaciones */
   --color-danger: #f87171; /* errores de formulario (AA sobre card y canvas) */
+  --color-whatsapp: #25d366; /* verde de marca WhatsApp (botón flotante) */
+
+  /* Pulso suave del botón flotante de WhatsApp (`animate-wa-pulse`). */
+  --animate-wa-pulse: wa-pulse 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+  @keyframes wa-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    70%,
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
 }
 
 @layer base {
@@ -42,6 +58,14 @@
 
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  /*
+   * lucide-angular copia el atributo `class` del host al <svg>: sin caja propia en el host, las
+   * utilidades de margen, posición o transformación se aplican una sola vez (sobre el SVG).
+   */
+  lucide-icon {
+    display: contents;
   }
 }
 

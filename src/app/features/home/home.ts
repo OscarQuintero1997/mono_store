@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ArrowRight, LucideAngularModule } from 'lucide-angular';
 import { COMMERCE, WHATSAPP } from '../../core/config/store.config';
 import { CATEGORIES } from '../../core/data/categories.data';
 import { ROUTE_PATHS } from '../../core/routing/route-paths';
@@ -15,12 +16,13 @@ interface PurchaseStep {
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, ProductCard, TrustBand, Faq],
+  imports: [RouterLink, LucideAngularModule, ProductCard, TrustBand, Faq],
   templateUrl: './home.html',
   styleUrl: './home.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Home {
+  protected readonly icons = { ArrowRight };
   protected readonly catalogPath = `/${ROUTE_PATHS.catalog}`;
   protected readonly whatsappUrl = WHATSAPP.baseUrl;
   protected readonly categories = CATEGORIES;

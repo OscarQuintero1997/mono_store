@@ -69,7 +69,7 @@ test.describe('tienda', () => {
     await expect(page.getByRole('status')).toContainText('Talla 42 · Azul marino');
     await expect(page.getByTestId('cart-badge')).toHaveText('1');
 
-    await page.getByRole('link', { name: 'Ver carrito →' }).click();
+    await page.getByRole('link', { name: 'Ver carrito', exact: true }).click();
     await expect(page).toHaveURL(/\/cart$/);
     await page.getByRole('button', { name: 'Agregar un par de Old Skool' }).click();
     await expect(page.getByTestId('line-quantity')).toHaveText('2');

@@ -113,7 +113,7 @@
           </fieldset>
 
           <fieldset [attr.aria-describedby]="showSizeError() ? 'size-error' : null">
-            <legend class="font-semibold">Talla (EU / Colombia)</legend>
+            <legend class="font-semibold">Talla (Colombia)</legend>
             <div class="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-7">
               @for (entry of product.sizes; track entry.size) {
                 <label [class.cursor-pointer]="entry.inStock">
@@ -144,37 +144,36 @@
             }
           </fieldset>
 
-          <details class="rounded-2xl border border-line bg-card">
-            <summary class="cursor-pointer px-4 py-3 font-semibold">Guía rápida de tallas</summary>
-            <div class="overflow-x-auto px-4 pb-4">
-              <table class="w-full text-left text-sm">
-                <caption class="pb-2 text-left text-xs text-muted">
-                  Medidas aproximadas. Mide tu pie del talón a la punta del dedo más largo.
-                </caption>
-                <thead>
-                  <tr class="border-b border-line">
-                    <th scope="col" class="py-2 pr-4">EU / CO</th>
-                    <th scope="col" class="py-2 pr-4">CM</th>
-                    <th scope="col" class="py-2">US (hombre)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  @for (row of sizeGuide; track row.eu) {
-                    <tr class="border-b border-line last:border-0">
-                      <th scope="row" class="py-2 pr-4 font-semibold">{{ row.eu }}</th>
-                      <td class="py-2 pr-4 text-muted">{{ row.cm }}</td>
-                      <td class="py-2 text-muted">{{ row.us }}</td>
-                    </tr>
-                  }
-                </tbody>
-              </table>
+          <details class="group rounded-2xl border border-line bg-card" data-testid="size-guide">
+            <summary
+              class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-3 font-semibold [&::-webkit-details-marker]:hidden"
+            >
+              <span class="inline-flex items-center gap-2">
+                <lucide-icon class="size-5 text-accent" [img]="icons.Ruler" />
+                Guía de tallas
+              </span>
+              <span
+                class="flex text-muted transition-transform group-open:rotate-180 motion-reduce:transition-none"
+              >
+                <lucide-icon class="size-5" [img]="icons.ChevronDown" />
+              </span>
+            </summary>
+            <div class="px-4 pb-4">
+              <app-size-guide-table idPrefix="product-size-guide" />
+              <a
+                class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:text-accent-strong"
+                [routerLink]="sizeGuidePath"
+                >Ver guía completa y cómo medir tu pie
+                <lucide-icon class="size-4" [img]="icons.ArrowRight"
+              /></a>
             </div>
           </details>
 
           <button
             type="submit"
-            class="w-full rounded-xl bg-accent px-6 py-4 text-lg font-bold text-on-accent transition hover:bg-accent-strong"
+            class="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-4 text-lg font-bold text-on-accent transition hover:bg-accent-strong"
           >
+            <lucide-icon class="size-5" [img]="icons.ShoppingCart" />
             Agregar al carrito
           </button>
 
@@ -183,12 +182,15 @@
               <p
                 class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-success/40 bg-success/10 px-4 py-3 text-sm"
               >
-                <span>{{ addedMessage() }}</span>
+                <span class="inline-flex items-center gap-2">
+                  <lucide-icon class="size-4 shrink-0 text-success" [img]="icons.CircleCheck" />
+                  {{ addedMessage() }}
+                </span>
                 <a
-                  class="font-semibold text-accent hover:text-accent-strong"
+                  class="inline-flex items-center gap-1 font-semibold text-accent hover:text-accent-strong"
                   [routerLink]="cartPath"
-                  >Ver carrito →</a
-                >
+                  >Ver carrito <lucide-icon class="size-4" [img]="icons.ArrowRight"
+                /></a>
               </p>
             }
           </div>
@@ -203,9 +205,9 @@
     </h1>
     <p class="mt-4 text-muted">El modelo que buscas no existe o ya no está disponible.</p>
     <a
-      class="mt-8 inline-block font-semibold text-accent hover:text-accent-strong"
+      class="mt-8 inline-flex items-center gap-2 font-semibold text-accent hover:text-accent-strong"
       [routerLink]="catalogPath"
-      >← Volver al catálogo</a
+      ><lucide-icon class="size-4" [img]="icons.ArrowLeft" /> Volver al catálogo</a
     >
   </section>
 }

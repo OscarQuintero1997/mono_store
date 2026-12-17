@@ -8,7 +8,7 @@ import {
   ProductFilters,
   SHOE_SIZES,
   ShoeSize,
-  SizeGuideRow,
+  SizeGuideTable,
 } from '../../shared/interfaces';
 
 /** Minúsculas y sin tildes, para búsquedas tolerantes ("clasicos" encuentra "Clásicos"). */
@@ -81,7 +81,7 @@ export class ProductService {
     return SHOE_SIZES;
   }
 
-  sizeGuide(): readonly SizeGuideRow[] {
+  sizeGuide(): readonly SizeGuideTable[] {
     return SIZE_GUIDE;
   }
 }

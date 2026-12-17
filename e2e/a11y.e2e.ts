@@ -25,7 +25,13 @@ async function expectNoAxeViolations(page: Page): Promise<void> {
 }
 
 test.describe('accesibilidad (AXE)', () => {
-  for (const path of ['/', '/catalog', '/catalog?category=running', '/product/vans-old-skool']) {
+  for (const path of [
+    '/',
+    '/catalog',
+    '/catalog?category=running',
+    '/product/vans-old-skool',
+    '/size-guide',
+  ]) {
     test(`sin violaciones en ${path}`, async ({ page }) => {
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -41,6 +47,21 @@ test.describe('accesibilidad (AXE)', () => {
 
     await page.goto('/product/no-existe');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Producto no encontrado');
+    await expectNoAxeViolations(page);
+  });
+
+  test('sin violaciones con la guía de tallas en "Mujer" y abierta en el detalle', async ({
+    page,
+  }) => {
+    await page.goto('/size-guide');
+    await page.getByRole('tab', { name: 'Mujer' }).click();
+    await expect(page.getByRole('tab', { name: 'Mujer' })).toHaveAttribute('aria-selected', 'true');
+    await page.getByTestId('whatsapp-float').hover();
+    await expectNoAxeViolations(page);
+
+    await page.goto('/product/vans-old-skool');
+    await page.getByTestId('size-guide').locator('summary').click();
+    await expect(page.getByTestId('size-guide').getByRole('tablist')).toBeVisible();
     await expectNoAxeViolations(page);
   });
 

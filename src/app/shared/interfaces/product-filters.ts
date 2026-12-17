@@ -10,9 +10,3 @@ export interface ProductFilters {
   /** Talla que debe estar disponible. */
   size: ShoeSize | null;
 }
-
-export interface SizeGuideRow {
-  eu: ShoeSize;
-  cm: number;
-  us: number;
-}

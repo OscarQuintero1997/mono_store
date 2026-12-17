@@ -4,4 +4,5 @@ export const ROUTE_PATHS = {
   catalog: 'catalog',
   product: 'product',
   cart: 'cart',
+  sizeGuide: 'size-guide',
 } as const;

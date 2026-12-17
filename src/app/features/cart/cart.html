@@ -84,29 +84,29 @@
                   >
                     <button
                       type="button"
-                      class="size-10 rounded-l-xl text-lg font-bold hover:bg-surface disabled:opacity-40"
+                      class="flex size-10 items-center justify-center rounded-l-xl hover:bg-surface disabled:opacity-40"
                       [attr.aria-label]="'Quitar un par de ' + item.name"
                       [disabled]="item.quantity <= 1"
                       (click)="decrease(item)"
                     >
-                      −
+                      <lucide-icon class="size-4" [img]="icons.Minus" />
                     </button>
                     <span class="w-10 text-center font-semibold" data-testid="line-quantity">{{
                       item.quantity
                     }}</span>
                     <button
                       type="button"
-                      class="size-10 rounded-r-xl text-lg font-bold hover:bg-surface disabled:opacity-40"
+                      class="flex size-10 items-center justify-center rounded-r-xl hover:bg-surface disabled:opacity-40"
                       [attr.aria-label]="'Agregar un par de ' + item.name"
                       [disabled]="item.quantity >= maxQuantity"
                       (click)="increase(item)"
                     >
-                      +
+                      <lucide-icon class="size-4" [img]="icons.Plus" />
                     </button>
                   </div>
                   <button
                     type="button"
-                    class="text-sm font-semibold text-muted underline-offset-4 hover:text-danger hover:underline"
+                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-muted underline-offset-4 hover:text-danger hover:underline"
                     [attr.aria-label]="
                       'Eliminar ' +
                       item.name +
@@ -117,6 +117,7 @@
                     "
                     (click)="remove(item)"
                   >
+                    <lucide-icon class="size-4" [img]="icons.Trash2" />
                     Eliminar
                   </button>
                 </div>
@@ -125,9 +126,9 @@
           }
         </ul>
         <a
-          class="mt-4 inline-block text-sm font-semibold text-accent hover:text-accent-strong"
+          class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-strong"
           [routerLink]="catalogPath"
-          >← Seguir comprando</a
+          ><lucide-icon class="size-4" [img]="icons.ArrowLeft" /> Seguir comprando</a
         >
       </div>
 

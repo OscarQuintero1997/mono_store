@@ -13,6 +13,15 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronDown,
+  CircleCheck,
+  LucideAngularModule,
+  Ruler,
+  ShoppingCart,
+} from 'lucide-angular';
 import { map } from 'rxjs';
 import { STORE } from '../../core/config/store.config';
 import { ROUTE_PATHS } from '../../core/routing/route-paths';
@@ -20,13 +29,21 @@ import { CartService } from '../../core/services/cart.service';
 import { ProductService } from '../../core/services/product.service';
 import { SeoService } from '../../core/services/seo.service';
 import { PriceTag } from '../../shared/components/price-tag/price-tag';
+import { SizeGuideTable } from '../../shared/components/size-guide-table/size-guide-table';
 import { Product, ShoeSize } from '../../shared/interfaces';
 import { formatCop } from '../../shared/pipes/cop-currency.pipe';
 
 /** Detalle de producto en `/product/:slug`: galería, color, talla y agregar al carrito. */
 @Component({
   selector: 'app-product-detail',
-  imports: [NgOptimizedImage, ReactiveFormsModule, RouterLink, PriceTag],
+  imports: [
+    NgOptimizedImage,
+    ReactiveFormsModule,
+    RouterLink,
+    LucideAngularModule,
+    PriceTag,
+    SizeGuideTable,
+  ],
   templateUrl: './product-detail.html',
   styleUrl: './product-detail.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -40,7 +57,15 @@ export class ProductDetail {
 
   protected readonly catalogPath = `/${ROUTE_PATHS.catalog}`;
   protected readonly cartPath = `/${ROUTE_PATHS.cart}`;
-  protected readonly sizeGuide = this.products.sizeGuide();
+  protected readonly sizeGuidePath = `/${ROUTE_PATHS.sizeGuide}`;
+  protected readonly icons = {
+    ArrowLeft,
+    ArrowRight,
+    ChevronDown,
+    CircleCheck,
+    Ruler,
+    ShoppingCart,
+  };
 
   protected readonly product = computed(() => this.products.bySlug(this.slug()));
   protected readonly category = computed(() =>

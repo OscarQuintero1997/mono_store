@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, input } f
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { LucideAngularModule, RotateCcw, Search, SearchX, SlidersHorizontal } from 'lucide-angular';
 import { map } from 'rxjs';
 import { ProductService } from '../../core/services/product.service';
 import { ProductCard } from '../../shared/components/product-card/product-card';
@@ -10,7 +11,7 @@ import { CategorySlug, ProductFilters, ShoeSize } from '../../shared/interfaces'
 /** Catálogo con buscador y filtros (categoría sincronizada con `?category=`). */
 @Component({
   selector: 'app-catalog',
-  imports: [ReactiveFormsModule, ProductCard],
+  imports: [ReactiveFormsModule, LucideAngularModule, ProductCard],
   templateUrl: './catalog.html',
   styleUrl: './catalog.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -23,6 +24,7 @@ export class Catalog {
   /** Query param `?category=` (enlazado por `withComponentInputBinding`). */
   readonly category = input<string>();
 
+  protected readonly icons = { RotateCcw, Search, SearchX, SlidersHorizontal };
   protected readonly categories = this.products.categories();
   protected readonly brands = this.products.brands();
   protected readonly sizes = this.products.sizes();
