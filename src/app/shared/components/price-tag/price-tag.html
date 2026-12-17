@@ -1,0 +1,22 @@
+<p class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+  @if (discount() > 0) {
+    <span class="sr-only">Precio en oferta:</span>
+  }
+  <span
+    class="font-extrabold"
+    [class.text-lg]="size() === 'sm'"
+    [class.text-3xl]="size() === 'lg'"
+    data-testid="price"
+    >{{ price() | cop }}</span
+  >
+  @if (discount() > 0) {
+    <span class="text-sm text-muted line-through"
+      ><span class="sr-only">Antes </span>{{ compareAtPrice() | cop }}</span
+    >
+    <span
+      class="rounded-md bg-accent px-2 py-0.5 text-xs font-bold text-on-accent"
+      data-testid="discount-badge"
+      >{{ discount() }}% OFF</span
+    >
+  }
+</p>

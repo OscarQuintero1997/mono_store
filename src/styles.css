@@ -22,12 +22,14 @@
   --color-accent-strong: #fb923c; /* hover del acento */
   --color-on-accent: #09090b; /* texto sobre el acento (contraste 6.8:1) */
   --color-success: #84cc16; /* disponibilidad / confirmaciones */
+  --color-danger: #f87171; /* errores de formulario (AA sobre card y canvas) */
 }
 
 @layer base {
   html {
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem; /* el header fijo no tapa el elemento enfocado */
   }
 
   body {
@@ -40,5 +42,16 @@
 
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@layer components {
+  /* Campo de formulario reutilizable (input, select, textarea). */
+  .field {
+    @apply w-full rounded-xl border border-line-strong bg-surface px-3 py-2.5 text-ink transition-colors placeholder:text-muted hover:border-muted focus:border-accent;
+  }
+
+  .field[aria-invalid='true'] {
+    @apply border-danger;
   }
 }

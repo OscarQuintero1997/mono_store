@@ -48,6 +48,29 @@
   </div>
 </section>
 
+<section aria-labelledby="featured-title" class="border-t border-line">
+  <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold tracking-[0.3em] text-accent uppercase">Destacados</p>
+        <h2 id="featured-title" class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          Lo más pedido
+        </h2>
+      </div>
+      <a class="font-semibold text-accent hover:text-accent-strong" [routerLink]="catalogPath"
+        >Ver todo el catálogo →</a
+      >
+    </div>
+    <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      @for (product of featured; track product.id) {
+        <li>
+          <app-product-card [product]="product" />
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
 <section aria-labelledby="categories-title" class="border-t border-line bg-surface">
   <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
     <p class="text-xs font-semibold tracking-[0.3em] text-accent uppercase">Categorías</p>

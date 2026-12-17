@@ -1,11 +1,211 @@
-<section aria-labelledby="product-title" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-  <h1 id="product-title" class="text-3xl font-extrabold tracking-tight sm:text-4xl">
-    Producto: {{ slug() }}
-  </h1>
-  <p class="mt-4 text-muted">El detalle del producto estará disponible muy pronto.</p>
-  <a
-    class="mt-8 inline-block font-semibold text-accent hover:text-accent-strong"
-    [routerLink]="catalogPath"
-    >← Volver al catálogo</a
-  >
-</section>
+@if (product(); as product) {
+  <article aria-labelledby="product-title" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <nav aria-label="Ruta de navegación" class="text-sm text-muted">
+      <ol class="flex flex-wrap gap-2">
+        <li><a class="hover:text-accent" [routerLink]="catalogPath">Catálogo</a></li>
+        @if (category(); as category) {
+          <li aria-hidden="true">/</li>
+          <li>
+            <a
+              class="hover:text-accent"
+              [routerLink]="catalogPath"
+              [queryParams]="{ category: category.slug }"
+              >{{ category.shortName }}</a
+            >
+          </li>
+        }
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-ink">{{ product.name }}</li>
+      </ol>
+    </nav>
+
+    <div class="mt-6 grid gap-10 lg:grid-cols-2">
+      <section aria-label="Galería de imágenes">
+        <div class="overflow-hidden rounded-3xl border border-line bg-surface">
+          <img
+            class="aspect-[4/3] w-full object-cover"
+            [ngSrc]="currentImage()"
+            width="800"
+            height="600"
+            priority
+            [alt]="
+              product.brand +
+              ' ' +
+              product.name +
+              ', imagen ' +
+              (imageIndex() + 1) +
+              ' de ' +
+              product.images.length
+            "
+            data-testid="main-image"
+          />
+        </div>
+        <ul class="mt-4 grid grid-cols-4 gap-3">
+          @for (image of product.images; track image; let index = $index) {
+            <li>
+              <button
+                type="button"
+                class="block w-full overflow-hidden rounded-xl border-2 transition-colors"
+                [class.border-accent]="index === imageIndex()"
+                [class.border-line]="index !== imageIndex()"
+                [attr.aria-pressed]="index === imageIndex()"
+                [attr.aria-label]="'Ver imagen ' + (index + 1) + ' de ' + product.images.length"
+                (click)="selectImage(index)"
+              >
+                <img
+                  class="aspect-[4/3] w-full object-cover"
+                  [ngSrc]="image"
+                  width="160"
+                  height="120"
+                  alt=""
+                />
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <div>
+        <p class="text-xs font-semibold tracking-[0.3em] text-accent uppercase">
+          {{ product.brand }}
+        </p>
+        <h1 id="product-title" class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          {{ product.name }}
+        </h1>
+        <p class="mt-1 text-sm text-muted">Ref. {{ product.id }}</p>
+        <div class="mt-4">
+          <app-price-tag
+            [price]="product.price"
+            [compareAtPrice]="product.compareAtPrice"
+            size="lg"
+          />
+          <p class="mt-1 text-xs text-muted">IVA incluido</p>
+        </div>
+        <p class="mt-6 text-muted">{{ product.description }}</p>
+
+        <form class="mt-8 space-y-6" [formGroup]="form" (ngSubmit)="addToCart()">
+          <fieldset>
+            <legend class="font-semibold">
+              Color: <span class="font-normal text-muted">{{ selectedColor() }}</span>
+            </legend>
+            <div class="mt-3 flex flex-wrap gap-3">
+              @for (color of product.colors; track color.name) {
+                <label class="cursor-pointer">
+                  <input
+                    class="peer sr-only"
+                    type="radio"
+                    formControlName="color"
+                    [value]="color.name"
+                  />
+                  <span
+                    class="flex items-center gap-2 rounded-xl border border-line-strong px-3 py-2 text-sm transition-colors peer-checked:border-accent peer-checked:bg-accent/10 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:border-muted"
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="size-5 rounded-full border border-line-strong"
+                      [style.background-color]="color.hex"
+                    ></span>
+                    {{ color.name }}
+                  </span>
+                </label>
+              }
+            </div>
+          </fieldset>
+
+          <fieldset [attr.aria-describedby]="showSizeError() ? 'size-error' : null">
+            <legend class="font-semibold">Talla (EU / Colombia)</legend>
+            <div class="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-7">
+              @for (entry of product.sizes; track entry.size) {
+                <label [class.cursor-pointer]="entry.inStock">
+                  <input
+                    class="peer sr-only"
+                    type="radio"
+                    formControlName="size"
+                    [id]="'size-' + entry.size"
+                    [value]="entry.size"
+                    [attr.disabled]="entry.inStock ? null : ''"
+                    (change)="onSizeChange()"
+                  />
+                  <span
+                    class="flex h-11 items-center justify-center rounded-xl border border-line-strong font-semibold transition-colors peer-checked:border-accent peer-checked:bg-accent peer-checked:text-on-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent peer-disabled:cursor-not-allowed peer-disabled:border-line peer-disabled:text-muted peer-disabled:line-through"
+                  >
+                    {{ entry.size }}
+                    @if (!entry.inStock) {
+                      <span class="sr-only">, agotada</span>
+                    }
+                  </span>
+                </label>
+              }
+            </div>
+            @if (showSizeError()) {
+              <p id="size-error" class="mt-2 text-sm font-semibold text-danger" role="alert">
+                Elige una talla para agregar al carrito.
+              </p>
+            }
+          </fieldset>
+
+          <details class="rounded-2xl border border-line bg-card">
+            <summary class="cursor-pointer px-4 py-3 font-semibold">Guía rápida de tallas</summary>
+            <div class="overflow-x-auto px-4 pb-4">
+              <table class="w-full text-left text-sm">
+                <caption class="pb-2 text-left text-xs text-muted">
+                  Medidas aproximadas. Mide tu pie del talón a la punta del dedo más largo.
+                </caption>
+                <thead>
+                  <tr class="border-b border-line">
+                    <th scope="col" class="py-2 pr-4">EU / CO</th>
+                    <th scope="col" class="py-2 pr-4">CM</th>
+                    <th scope="col" class="py-2">US (hombre)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (row of sizeGuide; track row.eu) {
+                    <tr class="border-b border-line last:border-0">
+                      <th scope="row" class="py-2 pr-4 font-semibold">{{ row.eu }}</th>
+                      <td class="py-2 pr-4 text-muted">{{ row.cm }}</td>
+                      <td class="py-2 text-muted">{{ row.us }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <button
+            type="submit"
+            class="w-full rounded-xl bg-accent px-6 py-4 text-lg font-bold text-on-accent transition hover:bg-accent-strong"
+          >
+            Agregar al carrito
+          </button>
+
+          <div role="status" aria-live="polite">
+            @if (addedMessage()) {
+              <p
+                class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-success/40 bg-success/10 px-4 py-3 text-sm"
+              >
+                <span>{{ addedMessage() }}</span>
+                <a
+                  class="font-semibold text-accent hover:text-accent-strong"
+                  [routerLink]="cartPath"
+                  >Ver carrito →</a
+                >
+              </p>
+            }
+          </div>
+        </form>
+      </div>
+    </div>
+  </article>
+} @else {
+  <section aria-labelledby="product-title" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <h1 id="product-title" class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+      Producto no encontrado
+    </h1>
+    <p class="mt-4 text-muted">El modelo que buscas no existe o ya no está disponible.</p>
+    <a
+      class="mt-8 inline-block font-semibold text-accent hover:text-accent-strong"
+      [routerLink]="catalogPath"
+      >← Volver al catálogo</a
+    >
+  </section>
+}
