@@ -1,3 +1,44 @@
-/* You can add global styles to this file, and also import other style files */
+/* Estilos globales de mono_store: Tailwind CSS v4 + tokens de marca (solo modo oscuro). */
 
 @import 'tailwindcss';
+
+/*
+ * Tokens de diseño. Generan utilidades como `bg-canvas`, `bg-card`, `text-ink`, `text-muted`,
+ * `border-line`, `bg-accent`, `text-on-accent`. En CSS de componente usar `var(--color-*)`.
+ * No usar colores hex fuera de este bloque.
+ */
+@theme static {
+  --font-sans:
+    'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-canvas: #09090b; /* fondo de la página */
+  --color-surface: #111114; /* franjas y secciones */
+  --color-card: #18181b; /* tarjetas */
+  --color-ink: #fafafa; /* texto principal */
+  --color-muted: #a1a1aa; /* texto secundario (AA sobre canvas, surface y card) */
+  --color-line: #27272a; /* bordes */
+  --color-line-strong: #3f3f46; /* bordes en hover */
+  --color-accent: #f97316; /* naranja de marca */
+  --color-accent-strong: #fb923c; /* hover del acento */
+  --color-on-accent: #09090b; /* texto sobre el acento (contraste 6.8:1) */
+  --color-success: #84cc16; /* disponibilidad / confirmaciones */
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent text-on-accent;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
