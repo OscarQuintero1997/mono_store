@@ -56,7 +56,9 @@ test.describe('pulido visual: cards, WhatsApp, redes y guía de tallas', () => {
     const cta = page.getByTestId('hero-whatsapp');
     await expect(cta).toHaveAccessibleName('Hablar por WhatsApp (se abre en una pestaña nueva)');
     await expect(cta).toHaveCSS('color', 'rgb(250, 250, 250)');
+    await expect(cta).toHaveCSS('animation-name', 'wa-glow');
     await cta.hover();
+    await expect(cta).toHaveCSS('animation-name', 'none');
     await expect(cta).toHaveCSS('color', 'rgb(37, 211, 102)');
     await expect(cta).toHaveCSS('border-color', 'rgb(37, 211, 102)');
   });
@@ -66,6 +68,7 @@ test.describe('pulido visual: cards, WhatsApp, redes y guía de tallas', () => {
     await page.goto('/');
     await expect(page.getByTestId('whatsapp-float')).toBeVisible();
     await expect(page.getByTestId('whatsapp-float-pulse')).toBeHidden();
+    await expect(page.getByTestId('hero-whatsapp')).toHaveCSS('animation-name', 'none');
   });
 
   test('el footer enlaza Instagram, TikTok y la guía de tallas', async ({ page }) => {
