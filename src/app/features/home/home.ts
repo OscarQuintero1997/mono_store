@@ -5,6 +5,8 @@ import { CATEGORIES } from '../../core/data/categories.data';
 import { ROUTE_PATHS } from '../../core/routing/route-paths';
 import { ProductService } from '../../core/services/product.service';
 import { ProductCard } from '../../shared/components/product-card/product-card';
+import { Faq } from './components/faq/faq';
+import { TrustBand } from './components/trust-band/trust-band';
 
 interface PurchaseStep {
   title: string;
@@ -13,7 +15,7 @@ interface PurchaseStep {
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, ProductCard],
+  imports: [RouterLink, ProductCard, TrustBand, Faq],
   templateUrl: './home.html',
   styleUrl: './home.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

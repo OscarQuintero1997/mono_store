@@ -1,7 +1,38 @@
 <section aria-labelledby="cart-title" class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
   <h1 id="cart-title" class="text-3xl font-extrabold tracking-tight sm:text-4xl">Tu carrito</h1>
 
-  @if (isEmpty()) {
+  @if (orderSent()) {
+    <div
+      id="order-confirmation"
+      tabindex="-1"
+      class="mt-8 max-w-2xl rounded-2xl border border-success/40 bg-card p-6 focus:outline-none"
+      role="status"
+      data-testid="order-confirmation"
+    >
+      <h2 class="text-xl font-bold text-success">¡Tu pedido está listo en WhatsApp!</h2>
+      <p class="mt-2 text-muted">
+        Si deseas modificar algo, escríbenos directamente en el chat. Vaciamos tu carrito para que
+        puedas empezar un pedido nuevo cuando quieras.
+      </p>
+      <p class="mt-4 text-sm text-muted">
+        ¿No se abrió WhatsApp?
+        <a
+          class="font-semibold text-accent hover:text-accent-strong"
+          [href]="orderUrl()"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Abrir el chat con tu pedido<span class="sr-only">
+            (se abre en una pestaña nueva)</span
+          ></a
+        >
+      </p>
+    </div>
+    <a
+      class="mt-8 inline-block rounded-xl bg-accent px-6 py-3 font-semibold text-on-accent hover:bg-accent-strong"
+      [routerLink]="catalogPath"
+      >Seguir comprando</a
+    >
+  } @else if (isEmpty()) {
     <p class="mt-6 text-muted">Tu carrito está vacío.</p>
     <a
       class="mt-8 inline-block rounded-xl bg-accent px-6 py-3 font-semibold text-on-accent hover:bg-accent-strong"
@@ -101,21 +132,23 @@
       </div>
 
       <div class="space-y-6">
-        <dl class="space-y-2 rounded-2xl border border-line bg-card p-5" aria-label="Resumen">
-          <div class="flex justify-between gap-4">
-            <dt class="text-muted">Pares</dt>
-            <dd>{{ count() }}</dd>
-          </div>
-          <div class="flex justify-between gap-4">
-            <dt class="text-muted">Envío</dt>
-            <dd class="text-right">{{ shippingNote }}</dd>
-          </div>
-          <div class="flex justify-between gap-4 border-t border-line pt-3 text-lg font-bold">
-            <dt>Total</dt>
-            <dd data-testid="cart-total">{{ subtotal() | cop }}</dd>
-          </div>
+        <div class="space-y-2 rounded-2xl border border-line bg-card p-5">
+          <dl class="space-y-2" aria-label="Resumen">
+            <div class="flex justify-between gap-4">
+              <dt class="text-muted">Pares</dt>
+              <dd>{{ count() }}</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-muted">Envío</dt>
+              <dd class="text-right">{{ shippingNote }}</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-t border-line pt-3 text-lg font-bold">
+              <dt>Total</dt>
+              <dd data-testid="cart-total">{{ subtotal() | cop }}</dd>
+            </div>
+          </dl>
           <p class="text-xs text-muted">{{ taxNote }}</p>
-        </dl>
+        </div>
 
         <form
           class="space-y-4 rounded-2xl border border-line bg-card p-5"
@@ -221,18 +254,6 @@
           >
             Enviar pedido por WhatsApp<span class="sr-only"> (se abre en una pestaña nueva)</span>
           </button>
-          @if (orderUrl()) {
-            <p class="text-sm text-muted" role="status">
-              ¿No se abrió WhatsApp?
-              <a
-                class="font-semibold text-accent hover:text-accent-strong"
-                [href]="orderUrl()"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Abrir el chat<span class="sr-only"> (se abre en una pestaña nueva)</span></a
-              >
-            </p>
-          }
         </form>
       </div>
     </div>

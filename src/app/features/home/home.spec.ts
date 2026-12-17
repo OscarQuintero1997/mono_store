@@ -16,5 +16,9 @@ describe('Home', () => {
     expect(element.querySelector('a[href="/catalog"]')).not.toBeNull();
     expect(element.querySelectorAll('a[href^="/catalog?category="]').length).toBe(4);
     expect(element.querySelectorAll('ol > li').length).toBe(3);
+    expect(element.querySelector('app-trust-band h2')?.textContent).toContain(
+      'Compra con confianza',
+    );
+    expect(element.querySelector('app-faq #faq-title')).not.toBeNull();
   });
 });

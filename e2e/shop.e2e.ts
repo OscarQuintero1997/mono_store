@@ -97,6 +97,15 @@ test.describe('tienda', () => {
     expect(text).toContain('*Total: $440.000*');
     expect(text).toContain('Dirección: Calle 80 # 15-20');
     expect(text).toContain('Método de pago: Pago contraentrega');
+
+    // Tras abrir WhatsApp el carrito se vacía y se confirma en pantalla.
+    await popup.close();
+    const confirmation = page.getByTestId('order-confirmation');
+    await expect(confirmation).toContainText('¡Tu pedido está listo en WhatsApp!');
+    await expect(confirmation).toBeFocused();
+    await expect(page.getByTestId('cart-badge')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Carrito, vacío' })).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem('mono_store.cart.v1'))).toBe('[]');
     expect(errors).toEqual([]);
   });
 

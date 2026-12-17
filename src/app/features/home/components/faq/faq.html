@@ -1,0 +1,49 @@
+<section id="faq" aria-labelledby="faq-title" class="border-t border-line">
+  <div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 lg:px-8">
+    <p class="text-xs font-semibold tracking-[0.3em] text-accent uppercase">Ayuda</p>
+    <h2 id="faq-title" class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+      Preguntas frecuentes
+    </h2>
+
+    <div class="mt-10 divide-y divide-line rounded-2xl border border-line bg-card">
+      @for (item of items; track item.id) {
+        <div>
+          <h3>
+            <button
+              type="button"
+              class="flex w-full items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left font-semibold transition-colors hover:text-accent"
+              [id]="'faq-button-' + item.id"
+              [attr.aria-controls]="'faq-panel-' + item.id"
+              [attr.aria-expanded]="isOpen(item.id)"
+              (click)="toggle(item.id)"
+            >
+              {{ item.question }}
+              <svg
+                aria-hidden="true"
+                class="size-5 shrink-0 transition-transform"
+                [class.rotate-180]="isOpen(item.id)"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </h3>
+          <div
+            role="region"
+            class="px-5 pb-5 text-muted"
+            [id]="'faq-panel-' + item.id"
+            [attr.aria-labelledby]="'faq-button-' + item.id"
+            [hidden]="!isOpen(item.id)"
+          >
+            <p>{{ item.answer }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

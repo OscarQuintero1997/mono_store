@@ -21,6 +21,8 @@ export const WHATSAPP = {
   /** Número en formato internacional sin "+" ni espacios. */
   phone: '573215832115',
   baseUrl: 'https://wa.me/573215832115',
+  /** Mensaje prellenado del botón flotante (consulta general). */
+  generalInquiry: '¡Hola mono_store! Tengo una consulta sobre sus tenis.',
 } as const;
 
 export const CART_STORAGE_KEY = 'mono_store.cart.v1';

@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Meta, Title } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { CartService } from '../../core/services/cart.service';
 import { ProductDetail } from './product-detail';
@@ -72,5 +73,18 @@ describe('ProductDetail', () => {
   it('muestra "no encontrado" para un slug desconocido', () => {
     const element = render('no-existe').nativeElement as HTMLElement;
     expect(element.querySelector('h1')?.textContent).toContain('Producto no encontrado');
+    expect(TestBed.inject(Title).getTitle()).toBe('Producto no encontrado | mono_store');
+    expect(TestBed.inject(Meta).getTag('name="robots"')?.content).toBe('noindex');
+  });
+
+  it('actualiza título y meta descripción dinámicos del producto', () => {
+    render('vans-old-skool');
+    const meta = TestBed.inject(Meta);
+    const description = meta.getTag('name="description"')?.content ?? '';
+    expect(TestBed.inject(Title).getTitle()).toBe('Vans Old Skool | mono_store');
+    expect(description).toContain('$220.000 con IVA incluido');
+    expect(description).toContain('WhatsApp');
+    expect(meta.getTag('property="og:title"')?.content).toBe('Vans Old Skool | mono_store');
+    expect(meta.getTag('name="robots"')).toBeNull();
   });
 });
