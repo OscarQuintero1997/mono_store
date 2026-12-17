@@ -1,3 +1,5 @@
+import { SocialLink } from '../../shared/interfaces';
+
 /** Configuración y textos globales de la tienda. */
 export const STORE = {
   name: 'mono_store',
@@ -23,6 +25,17 @@ export const WHATSAPP = {
   baseUrl: 'https://wa.me/573215832115',
   /** Mensaje prellenado del botón flotante (consulta general). */
   generalInquiry: '¡Hola mono_store! Tengo una consulta sobre sus tenis.',
+  /** Mensaje prellenado desde la guía de tallas. */
+  sizeInquiry: '¡Hola mono_store! Necesito ayuda para elegir mi talla.',
 } as const;
+
+/**
+ * Redes sociales. URLs genéricas por ahora: reemplazar por los perfiles reales
+ * (p. ej. `https://instagram.com/monostore` y `https://tiktok.com/@monostore`) cuando existan.
+ */
+export const SOCIAL_LINKS: readonly SocialLink[] = [
+  { network: 'instagram', label: 'Instagram', url: 'https://instagram.com' },
+  { network: 'tiktok', label: 'TikTok', url: 'https://tiktok.com' },
+];
 
 export const CART_STORAGE_KEY = 'mono_store.cart.v1';

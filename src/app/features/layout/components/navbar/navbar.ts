@@ -1,13 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { LucideAngularModule, Menu, ShoppingBag, X } from 'lucide-angular';
 import { STORE } from '../../../../core/config/store.config';
 import { NAV_ITEMS } from '../../../../core/data/navigation.data';
 import { ROUTE_PATHS } from '../../../../core/routing/route-paths';
 import { CartService } from '../../../../core/services/cart.service';
+import { SocialLinks } from '../../../../shared/components/social-links/social-links';
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, LucideAngularModule, SocialLinks],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -18,6 +20,7 @@ import { CartService } from '../../../../core/services/cart.service';
 export class Navbar {
   private readonly cart = inject(CartService);
 
+  protected readonly icons = { Menu, ShoppingBag, X };
   protected readonly storeName = STORE.name;
   protected readonly navItems = NAV_ITEMS;
   protected readonly cartPath = `/${ROUTE_PATHS.cart}`;

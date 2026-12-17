@@ -6,3 +6,5 @@ export * from './product';
 export * from './product-filters';
 export * from './faq-item';
 export * from './trust-benefit';
+export * from './size-guide';
+export * from './social-link';

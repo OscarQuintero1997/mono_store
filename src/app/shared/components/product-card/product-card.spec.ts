@@ -23,5 +23,9 @@ describe('ProductCard', () => {
     expect(element.querySelector('h3 a')?.getAttribute('href')).toBe('/product/vans-old-skool');
     expect(element.querySelector('img')?.getAttribute('alt')).toBe('Vans Old Skool');
     expect(element.querySelector('[data-testid="discount-badge"]')?.textContent).toBe('15% OFF');
+    expect(element.querySelector('[data-testid="card-size-guide"]')?.getAttribute('href')).toBe(
+      '/size-guide',
+    );
+    expect(element.querySelector('h3')?.classList).toContain('line-clamp-2');
   });
 });

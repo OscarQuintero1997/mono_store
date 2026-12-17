@@ -29,7 +29,12 @@ describe('WhatsappFloat', () => {
       'Tengo una consulta',
     );
     expect(link?.getAttribute('target')).toBe('_blank');
-    expect(link?.getAttribute('aria-label')).toContain('WhatsApp');
+    expect(link?.querySelector('.sr-only')?.textContent?.trim()).toBe(
+      '¿Necesitas ayuda? Escríbenos por WhatsApp (se abre en una pestaña nueva)',
+    );
+    expect(
+      link?.querySelector('[data-testid="whatsapp-float-pulse"]')?.getAttribute('aria-hidden'),
+    ).toBe('true');
   });
 
   it('se oculta en el carrito', async () => {

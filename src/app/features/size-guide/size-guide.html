@@ -1,0 +1,60 @@
+<section aria-labelledby="size-guide-title" class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+  <p class="text-xs font-semibold tracking-[0.3em] text-accent uppercase">Ayuda</p>
+  <h1 id="size-guide-title" class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+    Guía de tallas
+  </h1>
+  <p class="mt-3 max-w-2xl text-muted">
+    Encuentra tu talla en Colombia (CO), Europa (EURO) y Estados Unidos (USA) según el largo de tu
+    pie en centímetros. Cambia entre Hombre y Mujer con las pestañas.
+  </p>
+
+  <h2 class="sr-only">Cómo medir tu pie</h2>
+  <ol class="mt-8 grid gap-4 sm:grid-cols-3">
+    @for (step of steps; track step.title; let index = $index) {
+      <li class="flex gap-4 rounded-2xl border border-line bg-card p-5">
+        <span
+          class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent"
+        >
+          <lucide-icon class="size-5" [img]="step.icon" />
+        </span>
+        <div>
+          <h3 class="font-bold">
+            <span class="text-accent">{{ index + 1 }}.</span> {{ step.title }}
+          </h3>
+          <p class="mt-1 text-sm text-muted">{{ step.description }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+
+  <h2 class="mt-12 text-xl font-bold">Tabla de equivalencias</h2>
+  <app-size-guide-table class="mt-4" />
+
+  <div
+    class="mt-12 flex flex-col items-start gap-4 rounded-2xl border border-line bg-card p-6 sm:flex-row sm:items-center sm:justify-between"
+  >
+    <div class="flex items-start gap-3">
+      <lucide-icon class="mt-0.5 size-6 shrink-0 text-accent" [img]="icons.MessagesSquare" />
+      <div>
+        <h2 class="font-bold">¿Dudas con tu talla?</h2>
+        <p class="mt-1 text-sm text-muted">Te asesoramos por WhatsApp antes de tu pedido.</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a
+        class="inline-flex items-center gap-2 rounded-xl border border-line-strong px-5 py-3 font-semibold transition hover:border-accent hover:text-accent"
+        [routerLink]="catalogPath"
+        >Ver catálogo</a
+      >
+      <a
+        class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 font-semibold text-on-accent transition hover:bg-accent-strong"
+        [href]="whatsappUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <app-brand-icon class="size-5" name="whatsapp" />
+        Preguntar por WhatsApp<span class="sr-only"> (se abre en una pestaña nueva)</span>
+      </a>
+    </div>
+  </div>
+</section>

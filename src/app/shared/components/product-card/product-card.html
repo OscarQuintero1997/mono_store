@@ -1,9 +1,10 @@
 <article
-  class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card transition-colors hover:border-accent has-[a:focus-visible]:border-accent has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent"
+  class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card transition-colors hover:border-accent has-[h3_a:focus-visible]:border-accent has-[h3_a:focus-visible]:outline-2 has-[h3_a:focus-visible]:outline-offset-2 has-[h3_a:focus-visible]:outline-accent"
+  data-testid="product-card"
 >
-  <div class="overflow-hidden bg-surface">
+  <div class="aspect-[4/3] shrink-0 overflow-hidden bg-surface">
     <img
-      class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105"
+      class="size-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
       [ngSrc]="product().images[0]"
       width="800"
       height="600"
@@ -12,17 +13,38 @@
     />
   </div>
   <div class="flex flex-1 flex-col gap-2 p-5">
-    <p class="text-xs font-semibold tracking-[0.2em] text-muted uppercase">
+    <p class="line-clamp-1 text-xs font-semibold tracking-[0.2em] text-muted uppercase">
       {{ product().brand }}
     </p>
-    <h3 class="text-lg leading-tight font-bold">
+    <h3 class="line-clamp-2 min-h-[2.5rem] text-lg leading-5 font-bold">
       <a class="after:absolute after:inset-0 focus-visible:outline-none" [routerLink]="link()">{{
         product().name
       }}</a>
     </h3>
-    <div class="mt-auto flex flex-wrap items-end justify-between gap-2 pt-2">
+    <p class="line-clamp-2 text-sm text-muted">{{ product().description }}</p>
+
+    <div class="mt-auto flex flex-col gap-3 pt-3">
       <app-price-tag [price]="product().price" [compareAtPrice]="product().compareAtPrice" />
-      <p class="text-xs text-muted">{{ sizeRange() }}</p>
+
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <p class="text-muted" data-testid="size-range">{{ sizeRange() }}</p>
+        <a
+          class="relative z-10 inline-flex items-center gap-1 rounded font-semibold text-accent transition-colors hover:text-accent-strong"
+          [routerLink]="sizeGuidePath"
+          data-testid="card-size-guide"
+        >
+          <lucide-icon class="size-3.5" [img]="icons.Ruler" />
+          Guía de tallas
+        </a>
+      </div>
+
+      <span
+        aria-hidden="true"
+        class="flex items-center justify-center gap-2 rounded-xl border border-line-strong px-4 py-2.5 text-sm font-semibold transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent"
+      >
+        Ver producto
+        <lucide-icon class="size-4" [img]="icons.ArrowRight" />
+      </span>
     </div>
   </div>
 </article>

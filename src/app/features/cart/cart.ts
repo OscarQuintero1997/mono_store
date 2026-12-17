@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { ArrowLeft, LucideAngularModule, Minus, Plus, Trash2 } from 'lucide-angular';
 import { COMMERCE } from '../../core/config/store.config';
 import { ROUTE_PATHS } from '../../core/routing/route-paths';
 import { CartService, cartLineKey } from '../../core/services/cart.service';
@@ -21,7 +22,13 @@ type CustomerField = keyof OrderCustomer;
 /** Carrito: editar cantidades, quitar pares y confirmar el pedido por WhatsApp. */
 @Component({
   selector: 'app-cart',
-  imports: [NgOptimizedImage, ReactiveFormsModule, RouterLink, CopCurrencyPipe],
+  imports: [
+    NgOptimizedImage,
+    ReactiveFormsModule,
+    RouterLink,
+    LucideAngularModule,
+    CopCurrencyPipe,
+  ],
   templateUrl: './cart.html',
   styleUrl: './cart.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,6 +38,7 @@ export class Cart {
   private readonly whatsapp = inject(WhatsappOrderService);
   private readonly document = inject(DOCUMENT);
 
+  protected readonly icons = { ArrowLeft, Minus, Plus, Trash2 };
   protected readonly items = this.cart.items;
   protected readonly count = this.cart.count;
   protected readonly subtotal = this.cart.subtotal;

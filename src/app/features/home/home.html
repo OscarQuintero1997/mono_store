@@ -59,13 +59,15 @@
           Lo más pedido
         </h2>
       </div>
-      <a class="font-semibold text-accent hover:text-accent-strong" [routerLink]="catalogPath"
-        >Ver todo el catálogo →</a
-      >
+      <a
+        class="inline-flex items-center gap-2 font-semibold text-accent hover:text-accent-strong"
+        [routerLink]="catalogPath"
+        >Ver todo el catálogo <lucide-icon class="size-4" [img]="icons.ArrowRight"
+      /></a>
     </div>
     <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       @for (product of featured; track product.id) {
-        <li>
+        <li class="grid">
           <app-product-card [product]="product" />
         </li>
       }
@@ -89,7 +91,14 @@
           >
             <h3 class="text-lg font-bold group-hover:text-accent">{{ category.name }}</h3>
             <p class="mt-2 flex-1 text-sm text-muted">{{ category.description }}</p>
-            <span aria-hidden="true" class="mt-6 text-sm font-semibold text-accent">Ver →</span>
+            <span
+              aria-hidden="true"
+              class="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-accent"
+              >Ver
+              <lucide-icon
+                class="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+                [img]="icons.ArrowRight"
+            /></span>
           </a>
         </li>
       }

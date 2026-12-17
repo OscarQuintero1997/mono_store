@@ -11,4 +11,5 @@ export const NAV_ITEMS: readonly NavItem[] = [
     path: CATALOG_PATH,
     queryParams: { category: category.slug },
   })),
+  { label: 'Guía de tallas', path: `/${ROUTE_PATHS.sizeGuide}` },
 ];

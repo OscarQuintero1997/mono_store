@@ -36,7 +36,7 @@ test.describe('confianza, FAQ y WhatsApp flotante', () => {
     const fab = page.getByTestId('whatsapp-float');
     await expect(fab).toBeVisible();
     await expect(fab).toHaveAccessibleName(
-      'Escríbenos por WhatsApp (se abre en una pestaña nueva)',
+      '¿Necesitas ayuda? Escríbenos por WhatsApp (se abre en una pestaña nueva)',
     );
     const href = (await fab.getAttribute('href')) ?? '';
     const url = new URL(href);
