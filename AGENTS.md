@@ -27,6 +27,8 @@ src/app/
 - **Variantes**: marca, categoría (Running, Urbano / Streetwear, Clásicos, Deportivos), colores y tallas (escala 37–44) con disponibilidad por talla.
 - **Carrito**: servicio con signals, persistido en `localStorage` (acceso protegido con `isPlatformBrowser` por SSR). Línea = producto + talla + color + cantidad.
 - **Checkout por WhatsApp**: formulario reactivo (nombre completo, ciudad/departamento, dirección, método de pago) → mensaje con productos (nombre, talla, color, cantidad, precio unitario), total y datos de entrega → `https://wa.me/573215832115?text=<encodeURIComponent(mensaje)>`. Envío: _"Por confirmar / acordar en el chat"_.
+- **Tras enviar el pedido** el carrito se vacía y se muestra la confirmación (con enlace de respaldo al chat). El botón flotante de WhatsApp se oculta en `/cart`.
+- **SEO**: `SeoTitleStrategy` aplica `title` + `data.description` (`RouteSeoData`) de cada ruta; páginas dinámicas usan `SeoService.update()`.
 
 ## Sistema visual
 
@@ -41,6 +43,7 @@ src/app/
 - Typecheck (app + specs + e2e): `npm run typecheck`
 - Formato: `npm run format:check` (solo lectura) / `npx prettier --write <archivos>` sobre lo que tocaste
 - E2E (Playwright, `e2e/*.e2e.ts`, proyectos desktop y mobile Chromium): `npm run e2e` · primera vez: `npx playwright install chromium`
+- Auditoría de accesibilidad: `e2e/a11y.e2e.ts` con `@axe-core/playwright` (todas las reglas, sin excepciones) en cada página y estado clave; corre dentro de `npm run e2e`.
 
 Verificación antes de terminar un cambio: `format:check`, `lint`, `typecheck`, `ng test --watch=false`, `build` y `e2e` si cambia UI/navegación.
 

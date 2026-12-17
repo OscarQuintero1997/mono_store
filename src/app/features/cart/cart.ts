@@ -1,5 +1,12 @@
 import { DOCUMENT, NgOptimizedImage } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  Injector,
+  signal,
+} from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { COMMERCE } from '../../core/config/store.config';
@@ -50,6 +57,9 @@ export class Cart {
 
   /** Último enlace generado, como respaldo si el navegador bloquea la ventana nueva. */
   protected readonly orderUrl = signal('');
+  /** El pedido ya se envió a WhatsApp y el carrito se vació: se muestra la confirmación. */
+  protected readonly orderSent = signal(false);
+  private readonly injector = inject(Injector);
 
   protected lineKey(item: CartItem): string {
     return cartLineKey(item);
@@ -81,6 +91,14 @@ export class Cart {
     const url = this.whatsapp.orderUrl(this.items(), this.form.getRawValue());
     this.orderUrl.set(url);
     this.document.defaultView?.open(url, '_blank', 'noopener,noreferrer');
+    this.cart.clear();
+    this.form.reset();
+    this.orderSent.set(true);
+    // El formulario desaparece: llevar el foco a la confirmación para que se anuncie.
+    afterNextRender(
+      { write: () => this.document.getElementById('order-confirmation')?.focus() },
+      { injector: this.injector },
+    );
   }
 
   private focusFirstInvalid(): void {

@@ -12,15 +12,16 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { STORE } from '../../core/config/store.config';
 import { ROUTE_PATHS } from '../../core/routing/route-paths';
 import { CartService } from '../../core/services/cart.service';
 import { ProductService } from '../../core/services/product.service';
+import { SeoService } from '../../core/services/seo.service';
 import { PriceTag } from '../../shared/components/price-tag/price-tag';
-import { ShoeSize } from '../../shared/interfaces';
+import { Product, ShoeSize } from '../../shared/interfaces';
+import { formatCop } from '../../shared/pipes/cop-currency.pipe';
 
 /** Detalle de producto en `/product/:slug`: galería, color, talla y agregar al carrito. */
 @Component({
@@ -33,8 +34,7 @@ import { ShoeSize } from '../../shared/interfaces';
 export class ProductDetail {
   private readonly products = inject(ProductService);
   private readonly cart = inject(CartService);
-  private readonly title = inject(Title);
-  private readonly meta = inject(Meta);
+  private readonly seo = inject(SeoService);
 
   readonly slug = input.required<string>();
 
@@ -110,10 +110,19 @@ export class ProductDetail {
   private updateSeo(): void {
     const product = this.product();
     if (!product) {
-      this.title.setTitle(`Producto no encontrado | ${STORE.name}`);
+      this.seo.update({ title: `Producto no encontrado | ${STORE.name}`, noindex: true });
       return;
     }
-    this.title.setTitle(`${product.brand} ${product.name} | ${STORE.name}`);
-    this.meta.updateTag({ name: 'description', content: product.description });
+    this.seo.update({
+      title: `${product.brand} ${product.name} | ${STORE.name}`,
+      description: productMetaDescription(product),
+    });
   }
+}
+
+/** Meta descripción del producto: texto, precio, tallas disponibles y cierre por WhatsApp. */
+export function productMetaDescription(product: Product): string {
+  const sizes = product.sizes.filter((option) => option.inStock).map((option) => option.size);
+  const sizeText = sizes.length ? ` Tallas ${Math.min(...sizes)} a ${Math.max(...sizes)}.` : '';
+  return `${product.description} ${formatCop(product.price)} con IVA incluido.${sizeText} Pide por WhatsApp con envío a toda Colombia.`;
 }

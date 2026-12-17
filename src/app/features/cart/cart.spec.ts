@@ -115,7 +115,36 @@ describe('Cart', () => {
     expect(text).toContain('Cantidad: 2');
     expect(text).toContain('*Total: $378.000*');
     expect(text).toContain('Método de pago: Nequi / Daviplata');
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('¿No se abrió WhatsApp?');
+    open.mockRestore();
+  });
+
+  it('vacía el carrito tras enviar y muestra la confirmación con el enlace de respaldo', async () => {
+    const cart = TestBed.inject(CartService);
+    cart.add(LINE, 2);
+    const open = vi.spyOn(window, 'open').mockReturnValue(null);
+    const fixture = render();
+    fill(fixture, 'checkout-fullName', 'Ana Pérez');
+    fill(fixture, 'checkout-city', 'Cali, Valle del Cauca');
+    fill(fixture, 'checkout-address', 'Carrera 5 # 10-20');
+    fill(fixture, 'checkout-paymentMethod', 'Pago contraentrega');
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+    element.querySelector<HTMLButtonElement>('form button[type="submit"]')?.click();
+    await fixture.whenStable();
+
+    expect(open).toHaveBeenCalledTimes(1);
+    expect(cart.isEmpty()).toBe(true);
+    expect(localStorage.getItem('mono_store.cart.v1')).toBe('[]');
+    const confirmation = element.querySelector<HTMLElement>('#order-confirmation');
+    expect(confirmation?.textContent).toContain('¡Tu pedido está listo en WhatsApp!');
+    expect(confirmation?.textContent).toContain('escríbenos directamente en el chat');
+    expect(confirmation?.querySelector('a')?.getAttribute('href')).toBe(
+      String(open.mock.calls[0][0]),
+    );
+    expect(document.activeElement).toBe(confirmation);
+    expect(element.querySelector('form')).toBeNull();
+    expect(element.textContent).not.toContain('Tu carrito está vacío');
     open.mockRestore();
   });
 });
