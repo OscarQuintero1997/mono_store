@@ -5,6 +5,7 @@ import { COMMERCE, WHATSAPP } from '../../core/config/store.config';
 import { CATEGORIES } from '../../core/data/categories.data';
 import { ROUTE_PATHS } from '../../core/routing/route-paths';
 import { ProductService } from '../../core/services/product.service';
+import { BrandIcon } from '../../shared/components/brand-icon/brand-icon';
 import { ProductCard } from '../../shared/components/product-card/product-card';
 import { Faq } from './components/faq/faq';
 import { TrustBand } from './components/trust-band/trust-band';
@@ -16,7 +17,7 @@ interface PurchaseStep {
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, LucideAngularModule, ProductCard, TrustBand, Faq],
+  imports: [RouterLink, LucideAngularModule, BrandIcon, ProductCard, TrustBand, Faq],
   templateUrl: './home.html',
   styleUrl: './home.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
