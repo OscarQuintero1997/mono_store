@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#09090b"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g transform="translate(810 0) scale(-1 1)">
+  <ellipse cx="410" cy="478" rx="300" ry="18" fill="#000" opacity="0.35"/>
+  <path d="M120 400 L680 400 Q722 400 722 432 L722 444 Q722 470 690 470 L130 470 Q98 470 98 444 L98 422 Q98 400 120 400 Z" fill="#1f2937"/>
+  <path d="M104 438 L716 438" stroke="#000" stroke-opacity="0.15" stroke-width="4"/>
+  <path d="M128 402 L150 300 Q160 258 212 254 L330 249 Q382 247 412 280 L472 332 Q522 362 602 366 L662 373 Q708 382 708 402 Z" fill="#475569"/>
+  <path d="M158 286 Q170 262 214 262 L318 258 Q352 258 368 276 Q330 300 250 298 Q190 298 158 286 Z" fill="#000" opacity="0.35"/>
+  <path d="M560 366 Q640 368 690 384 Q706 392 708 402 L560 402 Z" fill="#000" opacity="0.08"/>
+  <path d="M232 372 Q400 318 588 380" fill="none" stroke="#22d3ee" stroke-width="18" stroke-linecap="round"/>
+  <g stroke="#000" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round">
+    <path d="M360 286 L392 270"/><path d="M386 306 L418 290"/><path d="M412 326 L444 310"/><path d="M438 346 L470 330"/>
+  </g>
+  <path d="M128 402 L150 300" stroke="#000" stroke-opacity="0.2" stroke-width="4"/>
+  </g>
+  <text x="400" y="570" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle" letter-spacing="3">IMAGEN DE EJEMPLO · MONO_STORE</text>
+</svg>

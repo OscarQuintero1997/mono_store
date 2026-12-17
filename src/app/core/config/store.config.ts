@@ -13,6 +13,8 @@ export const COMMERCE = {
   taxNote: 'Precios en pesos colombianos (COP) con IVA incluido.',
   shippingNote: 'Por confirmar / acordar en el chat',
   maxQuantityPerLine: 10,
+  /** Opciones del formulario de pedido (editables). */
+  paymentMethods: ['Transferencia bancaria', 'Nequi / Daviplata', 'Pago contraentrega'],
 } as const;
 
 export const WHATSAPP = {

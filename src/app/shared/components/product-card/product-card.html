@@ -1,0 +1,28 @@
+<article
+  class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card transition-colors hover:border-accent has-[a:focus-visible]:border-accent has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent"
+>
+  <div class="overflow-hidden bg-surface">
+    <img
+      class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105"
+      [ngSrc]="product().images[0]"
+      width="800"
+      height="600"
+      [priority]="priority()"
+      [alt]="product().brand + ' ' + product().name"
+    />
+  </div>
+  <div class="flex flex-1 flex-col gap-2 p-5">
+    <p class="text-xs font-semibold tracking-[0.2em] text-muted uppercase">
+      {{ product().brand }}
+    </p>
+    <h3 class="text-lg leading-tight font-bold">
+      <a class="after:absolute after:inset-0 focus-visible:outline-none" [routerLink]="link()">{{
+        product().name
+      }}</a>
+    </h3>
+    <div class="mt-auto flex flex-wrap items-end justify-between gap-2 pt-2">
+      <app-price-tag [price]="product().price" [compareAtPrice]="product().compareAtPrice" />
+      <p class="text-xs text-muted">{{ sizeRange() }}</p>
+    </div>
+  </div>
+</article>

@@ -1,4 +1,4 @@
-<section aria-labelledby="cart-title" class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+<section aria-labelledby="cart-title" class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
   <h1 id="cart-title" class="text-3xl font-extrabold tracking-tight sm:text-4xl">Tu carrito</h1>
 
   @if (isEmpty()) {
@@ -9,33 +9,232 @@
       >Ver catálogo</a
     >
   } @else {
-    <ul class="mt-8 divide-y divide-line rounded-2xl border border-line bg-card">
-      @for (item of items(); track item.productId + item.variant.color.name + item.variant.size) {
-        <li class="flex flex-wrap items-center justify-between gap-2 p-4">
-          <div>
-            <p class="font-semibold">{{ item.name }}</p>
-            <p class="text-sm text-muted">
-              {{ item.brand }} · Talla {{ item.variant.size }} · {{ item.variant.color.name }} ·
-              Cantidad {{ item.quantity }}
-            </p>
+    <div class="mt-8 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-start">
+      <div>
+        <ul
+          class="divide-y divide-line rounded-2xl border border-line bg-card"
+          aria-label="Productos"
+        >
+          @for (item of items(); track lineKey(item)) {
+            <li class="flex gap-4 p-4" data-testid="cart-line">
+              @if (item.image) {
+                <img
+                  class="aspect-[4/3] w-24 shrink-0 rounded-xl object-cover sm:w-32"
+                  [ngSrc]="item.image"
+                  width="160"
+                  height="120"
+                  alt=""
+                />
+              }
+              <div class="flex min-w-0 flex-1 flex-col gap-2">
+                <div class="flex flex-wrap justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-xs font-semibold tracking-[0.2em] text-muted uppercase">
+                      {{ item.brand }}
+                    </p>
+                    <a
+                      class="font-semibold hover:text-accent"
+                      [routerLink]="[productPath, item.slug]"
+                      >{{ item.name }}</a
+                    >
+                    <p class="text-sm text-muted">
+                      Talla {{ item.variant.size }} · {{ item.variant.color.name }}
+                    </p>
+                  </div>
+                  <p class="font-semibold" data-testid="line-total">
+                    {{ item.unitPrice * item.quantity | cop }}
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div
+                    class="flex items-center rounded-xl border border-line-strong"
+                    role="group"
+                    [attr.aria-label]="'Cantidad de ' + item.name"
+                  >
+                    <button
+                      type="button"
+                      class="size-10 rounded-l-xl text-lg font-bold hover:bg-surface disabled:opacity-40"
+                      [attr.aria-label]="'Quitar un par de ' + item.name"
+                      [disabled]="item.quantity <= 1"
+                      (click)="decrease(item)"
+                    >
+                      −
+                    </button>
+                    <span class="w-10 text-center font-semibold" data-testid="line-quantity">{{
+                      item.quantity
+                    }}</span>
+                    <button
+                      type="button"
+                      class="size-10 rounded-r-xl text-lg font-bold hover:bg-surface disabled:opacity-40"
+                      [attr.aria-label]="'Agregar un par de ' + item.name"
+                      [disabled]="item.quantity >= maxQuantity"
+                      (click)="increase(item)"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    class="text-sm font-semibold text-muted underline-offset-4 hover:text-danger hover:underline"
+                    [attr.aria-label]="
+                      'Eliminar ' +
+                      item.name +
+                      ', talla ' +
+                      item.variant.size +
+                      ', ' +
+                      item.variant.color.name
+                    "
+                    (click)="remove(item)"
+                  >
+                    Eliminar
+                  </button>
+                </div>
+              </div>
+            </li>
+          }
+        </ul>
+        <a
+          class="mt-4 inline-block text-sm font-semibold text-accent hover:text-accent-strong"
+          [routerLink]="catalogPath"
+          >← Seguir comprando</a
+        >
+      </div>
+
+      <div class="space-y-6">
+        <dl class="space-y-2 rounded-2xl border border-line bg-card p-5" aria-label="Resumen">
+          <div class="flex justify-between gap-4">
+            <dt class="text-muted">Pares</dt>
+            <dd>{{ count() }}</dd>
           </div>
-          <p class="font-semibold">{{ item.unitPrice * item.quantity | cop }}</p>
-        </li>
-      }
-    </ul>
-    <dl class="mt-6 space-y-2 rounded-2xl border border-line bg-card p-4">
-      <div class="flex justify-between">
-        <dt class="text-muted">Productos</dt>
-        <dd>{{ count() }}</dd>
+          <div class="flex justify-between gap-4">
+            <dt class="text-muted">Envío</dt>
+            <dd class="text-right">{{ shippingNote }}</dd>
+          </div>
+          <div class="flex justify-between gap-4 border-t border-line pt-3 text-lg font-bold">
+            <dt>Total</dt>
+            <dd data-testid="cart-total">{{ subtotal() | cop }}</dd>
+          </div>
+          <p class="text-xs text-muted">{{ taxNote }}</p>
+        </dl>
+
+        <form
+          class="space-y-4 rounded-2xl border border-line bg-card p-5"
+          aria-labelledby="checkout-title"
+          novalidate
+          [formGroup]="form"
+          (ngSubmit)="submit()"
+        >
+          <h2 id="checkout-title" class="text-xl font-bold">Datos de entrega</h2>
+          <p class="text-sm text-muted">Todos los campos son obligatorios.</p>
+
+          <div>
+            <label for="checkout-fullName" class="mb-1 block text-sm font-semibold"
+              >Nombre completo</label
+            >
+            <input
+              id="checkout-fullName"
+              class="field"
+              autocomplete="name"
+              formControlName="fullName"
+              required
+              [attr.aria-invalid]="isInvalid('fullName')"
+              [attr.aria-describedby]="isInvalid('fullName') ? 'checkout-fullName-error' : null"
+            />
+            @if (isInvalid('fullName')) {
+              <p id="checkout-fullName-error" class="mt-1 text-sm text-danger">
+                Escribe tu nombre completo.
+              </p>
+            }
+          </div>
+
+          <div>
+            <label for="checkout-city" class="mb-1 block text-sm font-semibold"
+              >Ciudad / departamento</label
+            >
+            <input
+              id="checkout-city"
+              class="field"
+              autocomplete="address-level2"
+              placeholder="Ej.: Medellín, Antioquia"
+              formControlName="city"
+              required
+              [attr.aria-invalid]="isInvalid('city')"
+              [attr.aria-describedby]="isInvalid('city') ? 'checkout-city-error' : null"
+            />
+            @if (isInvalid('city')) {
+              <p id="checkout-city-error" class="mt-1 text-sm text-danger">
+                Indica tu ciudad y departamento.
+              </p>
+            }
+          </div>
+
+          <div>
+            <label for="checkout-address" class="mb-1 block text-sm font-semibold"
+              >Dirección de entrega</label
+            >
+            <input
+              id="checkout-address"
+              class="field"
+              autocomplete="street-address"
+              placeholder="Calle, número, barrio, apto."
+              formControlName="address"
+              required
+              [attr.aria-invalid]="isInvalid('address')"
+              [attr.aria-describedby]="isInvalid('address') ? 'checkout-address-error' : null"
+            />
+            @if (isInvalid('address')) {
+              <p id="checkout-address-error" class="mt-1 text-sm text-danger">
+                Escribe la dirección de entrega.
+              </p>
+            }
+          </div>
+
+          <div>
+            <label for="checkout-paymentMethod" class="mb-1 block text-sm font-semibold"
+              >Método de pago</label
+            >
+            <select
+              id="checkout-paymentMethod"
+              class="field"
+              formControlName="paymentMethod"
+              required
+              [attr.aria-invalid]="isInvalid('paymentMethod')"
+              [attr.aria-describedby]="
+                isInvalid('paymentMethod') ? 'checkout-paymentMethod-error' : null
+              "
+            >
+              <option value="" disabled>Selecciona una opción</option>
+              @for (method of paymentMethods; track method) {
+                <option [value]="method">{{ method }}</option>
+              }
+            </select>
+            @if (isInvalid('paymentMethod')) {
+              <p id="checkout-paymentMethod-error" class="mt-1 text-sm text-danger">
+                Elige un método de pago.
+              </p>
+            }
+          </div>
+
+          <button
+            type="submit"
+            class="w-full rounded-xl bg-accent px-6 py-4 text-lg font-bold text-on-accent transition hover:bg-accent-strong"
+          >
+            Enviar pedido por WhatsApp<span class="sr-only"> (se abre en una pestaña nueva)</span>
+          </button>
+          @if (orderUrl()) {
+            <p class="text-sm text-muted" role="status">
+              ¿No se abrió WhatsApp?
+              <a
+                class="font-semibold text-accent hover:text-accent-strong"
+                [href]="orderUrl()"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Abrir el chat<span class="sr-only"> (se abre en una pestaña nueva)</span></a
+              >
+            </p>
+          }
+        </form>
       </div>
-      <div class="flex justify-between">
-        <dt class="text-muted">Envío</dt>
-        <dd>{{ shippingNote }}</dd>
-      </div>
-      <div class="flex justify-between text-lg font-bold">
-        <dt>Subtotal</dt>
-        <dd>{{ subtotal() | cop }}</dd>
-      </div>
-    </dl>
+    </div>
   }
 </section>

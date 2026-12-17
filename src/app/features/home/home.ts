@@ -1,8 +1,10 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { COMMERCE, WHATSAPP } from '../../core/config/store.config';
 import { CATEGORIES } from '../../core/data/categories.data';
 import { ROUTE_PATHS } from '../../core/routing/route-paths';
+import { ProductService } from '../../core/services/product.service';
+import { ProductCard } from '../../shared/components/product-card/product-card';
 
 interface PurchaseStep {
   title: string;
@@ -11,7 +13,7 @@ interface PurchaseStep {
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],
+  imports: [RouterLink, ProductCard],
   templateUrl: './home.html',
   styleUrl: './home.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -20,6 +22,7 @@ export class Home {
   protected readonly catalogPath = `/${ROUTE_PATHS.catalog}`;
   protected readonly whatsappUrl = WHATSAPP.baseUrl;
   protected readonly categories = CATEGORIES;
+  protected readonly featured = inject(ProductService).featured(4);
   protected readonly highlights = [
     'Tallas 37 a 44',
     'Precios con IVA incluido',
