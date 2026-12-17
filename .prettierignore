@@ -1,0 +1,14 @@
+# Salidas de build y caches
+dist
+out-tsc
+.angular
+coverage
+
+# Dependencias y lockfiles
+node_modules
+package-lock.json
+
+# Playwright
+test-results
+playwright-report
+blob-report

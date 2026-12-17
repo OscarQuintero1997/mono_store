@@ -1,3 +1,59 @@
+# AGENTS.md — mono_store
+
+## Resumen del proyecto
+
+- **mono_store**: tienda online de tenis / calzado urbano para el mercado colombiano. El pedido se cierra por **WhatsApp** (no hay pasarela de pago).
+- Angular 21 standalone (sin NgModules), **SSR + prerender** (`@angular/ssr`, `outputMode: server`, `src/server.ts` con Express, `app.routes.server.ts` con `RenderMode.Prerender`). Gestor de paquetes: `npm`.
+- Flujo de arranque: `src/main.ts` / `src/main.server.ts` → `src/app/app.config.ts` (+ `app.config.server.ts`) → `src/app/app.ts` (`app-root`).
+- Idioma de la UI: **solo español** (`lang="es"`). Los textos viven en constantes/configuración tipada, no sueltos en plantillas.
+
+## Estructura (canónica, igual que oscar-dev-portfolio)
+
+```
+src/app/
+  core/        config/ (constantes: WhatsApp, moneda, textos), data/ (*.data.ts), services/, routing/
+  shared/      components/ (reutilizables), interfaces/ (modelos tipados + barrel index.ts), pipes/
+  features/    layout/ (shell: navbar + router-outlet + footer), catalog/, product/, cart/, ...
+```
+
+- Las rutas de features se cargan **lazy** (`loadComponent`). Detalle de producto: `/product/:slug` con `withComponentInputBinding()`.
+- Imágenes estáticas en `public/images/products/` (2 a 4 por producto, `images: string[]`). Usar `NgOptimizedImage`.
+
+## Reglas de negocio
+
+- **Moneda**: COP, sin decimales, formato `$189.000` (`es-CO`). Precios finales con **IVA incluido**: nunca desglosar impuestos.
+- **Descuentos**: si hay `compareAtPrice` mayor que `price` se muestra precio anterior tachado + precio actual + badge `% OFF` (redondeado).
+- **Catálogo**: datos en `core/data/*.data.ts` tipados con interfaces de `shared/interfaces/`. Los componentes consumen **servicios**, nunca los `.data.ts` directamente, para poder cambiar a API/CMS sin tocar componentes.
+- **Variantes**: marca, categoría (Running, Urbano / Streetwear, Clásicos, Deportivos), colores y tallas (escala 37–44) con disponibilidad por talla.
+- **Carrito**: servicio con signals, persistido en `localStorage` (acceso protegido con `isPlatformBrowser` por SSR). Línea = producto + talla + color + cantidad.
+- **Checkout por WhatsApp**: formulario reactivo (nombre completo, ciudad/departamento, dirección, método de pago) → mensaje con productos (nombre, talla, color, cantidad, precio unitario), total y datos de entrega → `https://wa.me/573215832115?text=<encodeURIComponent(mensaje)>`. Envío: _"Por confirmar / acordar en el chat"_.
+
+## Sistema visual
+
+- **Solo modo oscuro**. Tokens en el bloque `@theme` de `src/styles.css` (Tailwind v4); no usar hex sueltos fuera de ahí.
+- Estética streetwear / minimalista oscura que resalte la foto del producto. Contraste mínimo WCAG AA.
+
+## Comandos (desde la raíz)
+
+- Instalar: `npm install` · Dev: `npm start` (http://localhost:4200) · Build: `npm run build` · SSR local: `npm run serve:ssr:mono-store`
+- Tests unitarios (Vitest + jsdom): `npx ng test --watch=false` · por archivo `--include <ruta>` · por nombre `--filter "patrón"`
+- Lint (angular-eslint, `eslint.config.js`): `npm run lint`
+- Typecheck (app + specs + e2e): `npm run typecheck`
+- Formato: `npm run format:check` (solo lectura) / `npx prettier --write <archivos>` sobre lo que tocaste
+- E2E (Playwright, `e2e/*.e2e.ts`, proyectos desktop y mobile Chromium): `npm run e2e` · primera vez: `npx playwright install chromium`
+
+Verificación antes de terminar un cambio: `format:check`, `lint`, `typecheck`, `ng test --watch=false`, `build` y `e2e` si cambia UI/navegación.
+
+## Convenciones
+
+- Componentes standalone, `OnPush`, prefijo `app-`, clase sin sufijo `Component`, archivos `nombre.ts|html|css` con `templateUrl`/`styleUrl`, `:host { display: block; }`.
+- `input()`/`output()`/`model()`, `inject()`, `computed()` para estado derivado, `protected readonly` para lo que solo usa la plantilla. Sin `any`.
+- Cada componente/servicio tiene un `*.spec.ts` mínimo al lado. Si usa `routerLink`/`router-outlet`: `provideRouter([])`.
+- Nada de `window`, `document` o `localStorage` sin comprobar plataforma (SSR).
+- `.gitattributes` normaliza a LF. No eliminar archivos ni código sin preguntar.
+
+---
+
 You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.
 
 ## TypeScript Best Practices
