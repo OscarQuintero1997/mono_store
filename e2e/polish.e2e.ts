@@ -48,6 +48,19 @@ test.describe('pulido visual: cards, WhatsApp, redes y guía de tallas', () => {
     }
   });
 
+  test('el botón "Hablar por WhatsApp" del inicio resalta en verde al pasar el cursor', async ({
+    page,
+  }) => {
+    test.skip(isMobile(page), 'hover solo en escritorio');
+    await page.goto('/');
+    const cta = page.getByTestId('hero-whatsapp');
+    await expect(cta).toHaveAccessibleName('Hablar por WhatsApp (se abre en una pestaña nueva)');
+    await expect(cta).toHaveCSS('color', 'rgb(250, 250, 250)');
+    await cta.hover();
+    await expect(cta).toHaveCSS('color', 'rgb(37, 211, 102)');
+    await expect(cta).toHaveCSS('border-color', 'rgb(37, 211, 102)');
+  });
+
   test('respeta prefers-reduced-motion: sin pulso', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
