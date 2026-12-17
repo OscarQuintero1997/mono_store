@@ -52,6 +52,14 @@ Verificación antes de terminar un cambio: `format:check`, `lint`, `typecheck`, 
 - Nada de `window`, `document` o `localStorage` sin comprobar plataforma (SSR).
 - `.gitattributes` normaliza a LF. No eliminar archivos ni código sin preguntar.
 
+## Flujo Git (obligatorio en todas las fases)
+
+- Rama principal: **`main`** (renombrada desde `master` con `git branch -M main`).
+- Cada fase o entrega se trabaja en una **rama descriptiva creada desde `main`** antes de hacer commit, p. ej. `feat/p1-layout-theme-shell`, `feat/p2-catalog-whatsapp-cart`.
+- Solo se hace commit cuando pasan las **6 verificaciones**: `npm run lint`, `npm run typecheck`, `npm run format:check`, `npx ng test --watch=false`, `npm run build` y `npm run e2e`.
+- Tras el commit en la rama: `git checkout main && git merge --no-ff <rama>`. La rama **se conserva** en local (no borrarla).
+- **Sin `push`** hasta que el usuario lo indique explícitamente.
+
 ---
 
 You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.

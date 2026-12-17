@@ -1,0 +1,51 @@
+<footer class="border-t border-line bg-surface">
+  <div
+    class="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8"
+  >
+    <div>
+      <p class="text-xl font-extrabold tracking-tight">
+        mono<span class="text-accent">_</span>store
+      </p>
+      <p class="mt-3 max-w-xs text-sm text-muted">{{ store.description }}</p>
+    </div>
+
+    <nav aria-labelledby="footer-categories">
+      <h2 id="footer-categories" class="text-sm font-semibold">Categorías</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        @for (category of categories; track category.slug) {
+          <li>
+            <a
+              class="text-muted transition-colors hover:text-ink"
+              [routerLink]="catalogPath"
+              [queryParams]="{ category: category.slug }"
+              >{{ category.name }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="text-sm font-semibold">Compra por WhatsApp</h2>
+      <ul class="mt-4 space-y-2 text-sm text-muted">
+        <li>Costo de envío: {{ commerce.shippingNote }}.</li>
+        <li>{{ commerce.taxNote }}</li>
+        <li>
+          <a
+            class="font-semibold text-accent transition-colors hover:text-accent-strong"
+            [href]="whatsappUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Escríbenos por WhatsApp<span class="sr-only"> (se abre en una pestaña nueva)</span></a
+          >
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-line">
+    <p class="mx-auto max-w-7xl px-4 py-6 text-xs text-muted sm:px-6 lg:px-8">
+      © {{ store.copyrightYear }} {{ store.name }}. Todos los derechos reservados.
+    </p>
+  </div>
+</footer>

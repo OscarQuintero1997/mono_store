@@ -1,0 +1,41 @@
+<section aria-labelledby="cart-title" class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+  <h1 id="cart-title" class="text-3xl font-extrabold tracking-tight sm:text-4xl">Tu carrito</h1>
+
+  @if (isEmpty()) {
+    <p class="mt-6 text-muted">Tu carrito está vacío.</p>
+    <a
+      class="mt-8 inline-block rounded-xl bg-accent px-6 py-3 font-semibold text-on-accent hover:bg-accent-strong"
+      [routerLink]="catalogPath"
+      >Ver catálogo</a
+    >
+  } @else {
+    <ul class="mt-8 divide-y divide-line rounded-2xl border border-line bg-card">
+      @for (item of items(); track item.productId + item.variant.color.name + item.variant.size) {
+        <li class="flex flex-wrap items-center justify-between gap-2 p-4">
+          <div>
+            <p class="font-semibold">{{ item.name }}</p>
+            <p class="text-sm text-muted">
+              {{ item.brand }} · Talla {{ item.variant.size }} · {{ item.variant.color.name }} ·
+              Cantidad {{ item.quantity }}
+            </p>
+          </div>
+          <p class="font-semibold">{{ item.unitPrice * item.quantity | cop }}</p>
+        </li>
+      }
+    </ul>
+    <dl class="mt-6 space-y-2 rounded-2xl border border-line bg-card p-4">
+      <div class="flex justify-between">
+        <dt class="text-muted">Productos</dt>
+        <dd>{{ count() }}</dd>
+      </div>
+      <div class="flex justify-between">
+        <dt class="text-muted">Envío</dt>
+        <dd>{{ shippingNote }}</dd>
+      </div>
+      <div class="flex justify-between text-lg font-bold">
+        <dt>Subtotal</dt>
+        <dd>{{ subtotal() | cop }}</dd>
+      </div>
+    </dl>
+  }
+</section>
